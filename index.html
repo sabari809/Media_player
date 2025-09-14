@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabari Media Player</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+
+<body>
+  <div class="maincontainer">
+
+    <!--Header-->
+    <header>
+      <nav>
+        <img src="https://i.pinimg.com/1200x/69/81/a6/6981a648663b09443fdecbd92ad8c4d4.jpg" alt="Logo" height="50" width="50">
+      </nav>
+    </header>
+
+    <!--Main-->
+
+    <main class="container">
+
+      <section class="main-player" id="main-player">
+        <video id="video-player" preload="metadata"  class="hidden"></video>
+        <audio id="audio-player" preload="metadata"  class="hidden"></audio>
+        <img id="audio-thumb" class="hidden audio-thumb" alt="Audio Thumbnail">
+
+        <div class="controls">
+          <button id="playBtn">▶</button>
+          <button id="pauseBtn">⏸</button>
+          
+          <input type="range" id="progress" min="0" value="0" step="0.1">
+          <span id="CT">0:00</span> <span style="color: white;">/</span> <span id="duration">0:00</span>
+
+          <button id="fullscreenBtn"><i class="fa-solid fa-expand"></i></button>
+          <i class="fa-solid fa-volume-high"></i>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1">
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="titlecard">
+          <button class="tabBtn active" data-target="audio-playlist">Audio</button>
+          <button class="tabBtn" data-target="video-playlist">Video</button>
+        </div>
+
+        <div class="playlist">
+          <div class="audio" id="audio-playlist">
+            <h3>Audio Playlist</h3>
+            <div class="Agridcontainer"></div>
+          </div>
+
+          <div class="video hidden" id="video-playlist">
+            <h3>Video Playlist</h3>
+            <div class="Vgridcontainer"></div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!--Footer-->
+    <footer>
+      <p>&copy; Sabari Media Player</p>
+    </footer>
+
+  </div>
+
+  <script src="playlist.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

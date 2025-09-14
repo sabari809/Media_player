@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #6c7f93;
+    color: #333;
+}
+
+.maincontainer {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #111;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+}
+
+header img {
+    border-radius: 50%;
+}
+
+main.container {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap; 
+}
+
+.main-player {
+    flex: 2;
+    min-width: 300px;
+    height: 100%;
+    background-color: #222;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.main-player video, .main-player audio {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#CT,#duration{
+    color: white;
+}
+
+.controls button {
+    background-color: #444;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.audio-thumb {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+.controls input[type="range"] {
+    flex: 1;
+}
+
+.sidebar {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.titlecard {
+    display: flex;
+    gap: 10px;
+}
+
+.tabBtn {
+    flex: 1;
+    padding: 8px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #ddd;
+    transition: 0.3s;
+}
+
+.tabBtn.active {
+    background-color: #444;
+    color: white;
+}
+
+.Agridcontainer,.Vgridcontainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);    
+    gap: 15px;
+}
+
+.hidden{
+  display: none;
+}
+
+.gridCard {
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 150px; 
+}
+
+.gridCard:hover {
+    transform: scale(1.05);
+}
+
+.gridCard img {
+    max-width: 80px;
+    max-height: 80px;
+    margin: 0 auto;
+    border-radius: 5px;
+}
+
+.player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.player h4 {
+    font-size: 0.9rem;
+}
+
+
+.relatedGrid {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(4, 1fr); 
+}
+
+.Rcards {
+    background-color: #fff;
+    border-radius: 5px;
+    height: 100px;
+}
+
+footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+@media (max-width: 1024px) {
+    main.container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        min-width: 100%;
+    }
+
+    .relatedGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header img {
+        height: 40px;
+        width: 40px;
+    }
+
+    .Agridcontainer,.Vgridcontainer {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+
+    .relatedGrid {
+        grid-template-columns: 1fr; 
+    }
+}
